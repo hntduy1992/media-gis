@@ -32,12 +32,15 @@ const vuetify = createVuetify({
     },
 })
 
+// Ziggy
+import { ZiggyVue } from 'ziggy-js';
 
 createInertiaApp({
     resolve: name => resolvePageComponent(`./Pages/${name}.vue`, import.meta.glob('./Pages/**/*.vue')),
     setup({ el, App, props, plugin }) {
         createApp({ render: () => h(App, props) })
             .use(plugin)
+            .use(ZiggyVue)
             .use(vuetify)
             .mount(el)
     },

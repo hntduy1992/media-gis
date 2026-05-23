@@ -1,0 +1,5 @@
+const Ziggy = {"url":"http:\/\/localhost","port":null,"defaults":{},"routes":{"login":{"uri":"auth\/login","methods":["GET","HEAD"]},"login.verify":{"uri":"auth\/login","methods":["POST"]},"menu.edit":{"uri":"admin\/menu\/{id}\/edit","methods":["GET","HEAD"],"parameters":["id"]},"menu.update":{"uri":"admin\/menu\/{id}\/update","methods":["POST"],"parameters":["id"]},"menu.delete":{"uri":"admin\/menu\/{id}\/delete","methods":["POST"],"parameters":["id"]},"menu.deletes":{"uri":"admin\/menu\/{ids}\/deletes","methods":["POST"],"parameters":["ids"]},"menu.create":{"uri":"admin\/menu\/create","methods":["GET","HEAD"]},"menu.store":{"uri":"admin\/menu\/create","methods":["POST"]},"menu.index":{"uri":"admin\/menu","methods":["GET","HEAD"]},"storage.local":{"uri":"storage\/{path}","methods":["GET","HEAD"],"wheres":{"path":".*"},"parameters":["path"]},"storage.local.upload":{"uri":"storage\/{path}","methods":["PUT"],"wheres":{"path":".*"},"parameters":["path"]}}};
+if (typeof window !== 'undefined' && typeof window.Ziggy !== 'undefined') {
+  Object.assign(Ziggy.routes, window.Ziggy.routes);
+}
+export { Ziggy };

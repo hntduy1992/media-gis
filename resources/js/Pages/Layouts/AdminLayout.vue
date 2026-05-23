@@ -1,7 +1,7 @@
 <template>
     <v-app id="inspire">
         <v-navigation-drawer v-model="drawer">
-            <AdminMenu :links="links"></AdminMenu>
+            <AdminMenu :links="authorizedMenu.value"></AdminMenu>
         </v-navigation-drawer>
 
         <v-app-bar>
@@ -11,12 +11,15 @@
 
             <v-spacer />
             {{ user.username }}
+            {{ roles }}
+            {{ permissions }}
             <VBtn color="red" prepend-icon="mdi-logout" ref="btnLogout">
                 Logout
             </VBtn>
         </v-app-bar>
 
         <v-main>
+            {{authorizedMenu }}
             <slot></slot>
         </v-main>
         <v-dialog :activator="btnLogout" max-width="340">
@@ -48,13 +51,18 @@ import { usePage } from '@inertiajs/vue3';
 
 const page = usePage()
 const user = computed(() => page.props.auth.user)
+const roles = computed(() => page.props.auth.roles||[])
+const permissions = computed(() => page.props.auth.permissions||[])
+const menus = computed(()=>page.props.menus||[])
+const authorizedMenu = computed(() => {
+    if (permissions.value.includes('full_access')) {
+        return menus;
+    }
+    
+    return menus.value.filter(x=>permissions.value.includes(x.permission));
+});
 
-const links = [
-    ['mdi-inbox-arrow-down', 'Inbox'],
-    ['mdi-send', 'Send'],
-    ['mdi-delete', 'Trash'],
-    ['mdi-alert-octagon', 'Spam'],
-]
+
 const drawer = ref(null)
 const btnLogout = ref(null)
 </script>

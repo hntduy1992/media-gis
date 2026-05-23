@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Menu;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Inertia\Middleware;
@@ -36,15 +37,31 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
-        return array_merge(parent::share($request), [
-            'auth' => [
-                'user' => Auth::user()->only(['username']),
-            ],
-            'flash' => [
-                'type' => fn () => $request->session()->get('type'),
-                'message' => fn () => $request->session()->get('message'),
-            ],
-        ]
+        $user = $request->user() ?? null;
+        if ($user) {
+            $userInfo = $user->only('username');
+            $roles = $user->getRoleNames();
+            $permissions = $user->getAllPermissions()->pluck('name');
+        } else {
+            $userInfo = null;
+            $roles = null;
+            $permissions = null;
+        }
+        $menu = Menu::all();
+        return array_merge(
+            parent::share($request),
+            [
+                'auth' =>  [
+                    'user' => $userInfo,
+                    'permissions' => $permissions,
+                    'roles' => $roles,
+                ],
+                'menus' => $menu,
+                'flash' => [
+                    'type' => fn() => $request->session()->get('type'),
+                    'message' => fn() => $request->session()->get('message'),
+                ],
+            ]
         );
     }
 }

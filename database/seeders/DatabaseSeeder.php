@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Menu;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -23,12 +24,19 @@ class DatabaseSeeder extends Seeder
             'label' => 'Super Admin',
         ]);
         $permission = Permission::create(['name' => 'full_access', 'label' => 'Full Access']);
-        $role->hasPermissionTo($permission);
+        $role->givePermissionTo($permission);
         $userRoot = User::create([
             'name' => 'Administrator',
             'username' => 'root',
             'password' => Hash::make('12345'),
         ]);
         $userRoot->syncRoles($role);
+
+        Menu::create([
+            'title' => 'Menu',
+            'href' => 'menu.index',
+            'icon' => 'mdi-content-paste',
+            'permission' => 'read_menus'
+        ]);
     }
 }
